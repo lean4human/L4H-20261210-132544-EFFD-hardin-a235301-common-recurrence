@@ -24,6 +24,30 @@
           "value": "同一组十个系数使任一固定行或列的前十项计数确定该行或列的所有后续计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The first complete window uses varying indices one through eleven, with lag ten at index one. Fixed k = 1 counts arrays with two positions along that side.",
+        "correspondence": {
+          "conclusion": "Both fixed-column and fixed-row sequences obey the same ten-lag equality over the integers with the given signed coefficients.",
+          "correspondence": "Target.lean expresses the dimensions and alphabet with Fin, legality with Int.natAbs, the count with Nat.card, and both equations by one universally quantified conjunction over the integer casts.",
+          "definitions": "The labeled grid has h+1 rows, w+1 columns and four allowed entries. Legality tests the absolute integer difference of the two diagonals in every contiguous block. T counts the legal subtype.",
+          "hypotheses": "The fixed index satisfies k ≥ 1. The varying index satisfies n ≥ 11, so all ten lagged indices are in the positive domain.",
+          "reviewer": "site-review-tmKGd7L09NbEqk0b8KzPNE5HINZPhTxLzeddo4LzJa8",
+          "scope": "The recorded claim is the empirical common axial recurrence. A235290 gives the simultaneous square-diagonal formula and A235291 gives the shorter recurrence for the two-column slice.",
+          "source_statement": "OEIS A235301 NAME, OFFSET, and FORMULA record the array count and empirical common row and column law. The A235292 FORMULA quotation supplies all ten signed lag coefficients."
+        },
+        "dependencies": "Mathlib supplies Fin, Nat.card, and integer absolute value and arithmetic for the target. The coefficient quotation is in A235292. TrureTuring is cited for the separate solution file.",
+        "domains": "The index parameters are natural numbers with positive bounds on all count arguments used in the target. Cell values range from zero to three. Differences and recurrence arithmetic are over integers.",
+        "evidence": {
+          "audit_sha256": "57c5ad42dc1e83a46cb669f7284c629aed7dcd4d101d014ed613726ce30a4859",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b1d602faf4e1bb3ed212394211f118c220d31e1dd787b6be29973e9efb9ff09"
+        },
+        "nonvacuity": "For any positive fixed k the bounds permit n = 11. OEIS A235301 records T(1,1) = 40 and the array [[0,0],[0,3]] gives one legal block.",
+        "preparer": "site-publication-381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
+        "reviewer": "site-review-tmKGd7L09NbEqk0b8KzPNE5HINZPhTxLzeddo4LzJa8",
+        "source_sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2",
+        "target_digest": "b7bd31afca4265761fc72011a7d662b1df366056e41ec50d4d23119647f0ac25"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
         "sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7bd31afca4265761fc72011a7d662b1df366056e41ec50d4d23119647f0ac25"
     }
   }
