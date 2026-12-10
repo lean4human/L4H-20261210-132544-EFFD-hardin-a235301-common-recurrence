@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $h,w$, let $T(h,w)$ count the indexed $(h+1)\\times(w+1)$ arrays with entries in $\\{0,1,2,3\\}$",
+      "id": "indexed-array-count",
+      "lean_fragment": "abbrev hardinA235301Grid (h w : ℕ) := Fin (h + 1) × Fin (w + 1) → Fin (3 + 1)\n\ndef hardinA235301Legal {h w : ℕ} (a : hardinA235301Grid h w) : Prop :=\n  ∀ (r : Fin h) (c : Fin w),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 3\n\nnoncomputable def hardinA235301Count (h w : ℕ) : ℕ :=\n  Nat.card {a : hardinA235301Grid h w // hardinA235301Legal a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous $2\\times2$ block $\\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=3$.",
+      "id": "contiguous-block-condition",
+      "lean_fragment": "def hardinA235301Legal {h w : ℕ} (a : hardinA235301Grid h w) : Prop :=\n  ∀ (r : Fin h) (c : Fin w),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both identities below hold for every integer $k\\ge 1$ and $n\\ge 11$.",
+      "id": "positive-indices-and-first-window",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 1 ≤ k → 11 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With signed lag coefficients $(c_1,\\ldots,c_{10})=(3,17,-57,-86,372,76,-972,360,864,-576)$",
+      "id": "signed-coefficients",
+      "lean_fragment": "      3 * (hardinA235301Count (n - 1) k : ℤ) + 17 * (hardinA235301Count (n - 2) k : ℤ) -\n      57 * (hardinA235301Count (n - 3) k : ℤ) - 86 * (hardinA235301Count (n - 4) k : ℤ) +\n      372 * (hardinA235301Count (n - 5) k : ℤ) + 76 * (hardinA235301Count (n - 6) k : ℤ) -\n      972 * (hardinA235301Count (n - 7) k : ℤ) + 360 * (hardinA235301Count (n - 8) k : ℤ) +\n      864 * (hardinA235301Count (n - 9) k : ℤ) - 576 * (hardinA235301Count (n - 10) k : ℤ) ∧\n    (hardinA235301Count k n : ℤ) =\n      3 * (hardinA235301Count k (n - 1) : ℤ) + 17 * (hardinA235301Count k (n - 2) : ℤ) -\n      57 * (hardinA235301Count k (n - 3) : ℤ) - 86 * (hardinA235301Count k (n - 4) : ℤ) +\n      372 * (hardinA235301Count k (n - 5) : ℤ) + 76 * (hardinA235301Count k (n - 6) : ℤ) -\n      972 * (hardinA235301Count k (n - 7) : ℤ) + 360 * (hardinA235301Count k (n - 8) : ℤ) +\n      864 * (hardinA235301Count k (n - 9) : ℤ) - 576 * (hardinA235301Count k (n - 10) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)&=\\sum_{j=1}^{10} c_j\\,T(n-j,k),\\\\",
+      "id": "first-coordinate-recurrence",
+      "lean_fragment": "    (hardinA235301Count n k : ℤ) =\n      3 * (hardinA235301Count (n - 1) k : ℤ) + 17 * (hardinA235301Count (n - 2) k : ℤ) -\n      57 * (hardinA235301Count (n - 3) k : ℤ) - 86 * (hardinA235301Count (n - 4) k : ℤ) +\n      372 * (hardinA235301Count (n - 5) k : ℤ) + 76 * (hardinA235301Count (n - 6) k : ℤ) -\n      972 * (hardinA235301Count (n - 7) k : ℤ) + 360 * (hardinA235301Count (n - 8) k : ℤ) +\n      864 * (hardinA235301Count (n - 9) k : ℤ) - 576 * (hardinA235301Count (n - 10) k : ℤ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(k,n)&=\\sum_{j=1}^{10} c_j\\,T(k,n-j).",
+      "id": "second-coordinate-recurrence",
+      "lean_fragment": "    (hardinA235301Count k n : ℤ) =\n      3 * (hardinA235301Count k (n - 1) : ℤ) + 17 * (hardinA235301Count k (n - 2) : ℤ) -\n      57 * (hardinA235301Count k (n - 3) : ℤ) - 86 * (hardinA235301Count k (n - 4) : ℤ) +\n      372 * (hardinA235301Count k (n - 5) : ℤ) + 76 * (hardinA235301Count k (n - 6) : ℤ) -\n      972 * (hardinA235301Count k (n - 7) : ℤ) + 360 * (hardinA235301Count k (n - 8) : ℤ) +\n      864 * (hardinA235301Count k (n - 9) : ℤ) - 576 * (hardinA235301Count k (n - 10) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition formalizes both integer recurrence identities over the literal count of indexed legal arrays, with every fixed positive index and each full ten-lag window.",
+      "credit": "R. H. Hardin recorded the empirical common recurrence in A235301 and its coefficients for column two in A235292. TrureTuring contributors supplied the pinned theorem hardin_a235301 proving both identities.",
+      "motivation": "The OEIS table counts rectangles with a fixed absolute diagonal-sum difference at every local block. Hardin observed that the same recurrence might determine each row and column from its first ten counts.",
+      "statement": "For positive integers $h,w$, let $T(h,w)$ count the indexed $(h+1)\\times(w+1)$ arrays with entries in $\\{0,1,2,3\\}$ for which every contiguous $2\\times2$ block $\\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=3$.\n\nWith signed lag coefficients $(c_1,\\ldots,c_{10})=(3,17,-57,-86,372,76,-972,360,864,-576)$, Hardin conjectured that both identities below hold for every integer $k\\ge 1$ and $n\\ge 11$.\n\n$$\n\\begin{aligned}\nT(n,k)&=\\sum_{j=1}^{10} c_j\\,T(n-j,k),\\\\\nT(k,n)&=\\sum_{j=1}^{10} c_j\\,T(k,n-j).\n\\end{aligned}\n$$",
+      "title": "Hardin’s common tenth-order recurrence conjecture for OEIS A235301"
+    },
+    "zh": {
+      "contribution": "Lean 命题对按行列指标计数的合法数组形式化了两个整数递推等式，覆盖每个固定正指标和每个完整的十项滞后窗口。",
+      "credit": "R. H. Hardin 在 A235301 记录经验猜想，在 A235292 给出第二列的带符号系数。TrureTuring 贡献者的固定定理 hardin_a235301 证明两个方向的等式。",
+      "motivation": "OEIS 表格计数每个连续二乘二子块都满足固定对角和差值的矩形数组。Hardin 观察到同一递推可能从任一行或列的前十项计数确定该行或列的所有后续计数。",
+      "statement": "对正整数 $h,w$，令 $T(h,w)$ 为元素取自 $\\{0,1,2,3\\}$ 的 $(h+1)\\times(w+1)$ 带指标数组的个数，其中每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=3$。\n\n取带符号的滞后系数 $(c_1,\\ldots,c_{10})=(3,17,-57,-86,372,76,-972,360,864,-576)$。Hardin 猜想下列两个等式对所有整数 $k\\ge 1$ 和 $n\\ge 11$ 都成立。\n\n$$\n\\begin{aligned}\nT(n,k)&=\\sum_{j=1}^{10} c_j\\,T(n-j,k),\\\\\nT(k,n)&=\\sum_{j=1}^{10} c_j\\,T(k,n-j).\n\\end{aligned}\n$$",
+      "title": "Hardin 关于 OEIS A235301 行列共用十阶递推的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132544-EFFD-hardin-a235301-common-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first complete window uses varying indices one through eleven, with lag ten at index one. Fixed k = 1 counts arrays with two positions along that side.",
+    "correspondence": {
+      "conclusion": "Both fixed-column and fixed-row sequences obey the same ten-lag equality over the integers with the given signed coefficients.",
+      "correspondence": "Target.lean expresses the dimensions and alphabet with Fin, legality with Int.natAbs, the count with Nat.card, and both equations by one universally quantified conjunction over the integer casts.",
+      "definitions": "The labeled grid has h+1 rows, w+1 columns and four allowed entries. Legality tests the absolute integer difference of the two diagonals in every contiguous block. T counts the legal subtype.",
+      "hypotheses": "The fixed index satisfies k ≥ 1. The varying index satisfies n ≥ 11, so all ten lagged indices are in the positive domain.",
+      "reviewer": "site-review-tmKGd7L09NbEqk0b8KzPNE5HINZPhTxLzeddo4LzJa8",
+      "scope": "The recorded claim is the empirical common axial recurrence. A235290 gives the simultaneous square-diagonal formula and A235291 gives the shorter recurrence for the two-column slice.",
+      "source_statement": "OEIS A235301 NAME, OFFSET, and FORMULA record the array count and empirical common row and column law. The A235292 FORMULA quotation supplies all ten signed lag coefficients."
+    },
+    "dependencies": "Mathlib supplies Fin, Nat.card, and integer absolute value and arithmetic for the target. The coefficient quotation is in A235292. TrureTuring is cited for the separate solution file.",
+    "domains": "The index parameters are natural numbers with positive bounds on all count arguments used in the target. Cell values range from zero to three. Differences and recurrence arithmetic are over integers.",
+    "nonvacuity": "For any positive fixed k the bounds permit n = 11. OEIS A235301 records T(1,1) = 40 and the array [[0,0],[0,3]] gives one legal block.",
+    "preparer": "site-publication-381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
+    "reviewer": "site-review-tmKGd7L09NbEqk0b8KzPNE5HINZPhTxLzeddo4LzJa8",
+    "source_sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2",
+    "target_digest": "b7bd31afca4265761fc72011a7d662b1df366056e41ec50d4d23119647f0ac25"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A235301, NAME, OFFSET and FORMULA opening and final lines (revision 7, 18 June 2022). A235292, FORMULA (revision 10, 18 June 2022), gives the signed coefficients for column 2.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the empirical common recurrence in A235301 and its coefficients for column 2 in A235292. TrureTuring’s fixed theorem hardin_a235301 proves the two recurrence identities for every positive fixed index.",
+    "revision": "381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
+    "sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2"
+  },
+  "source_digest": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2",
+  "sources": {
+    "README.md": {
+      "sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev hardinA235301Grid (h w : ℕ) := Fin (h + 1) × Fin (w + 1) → Fin (3 + 1)\n\ndef hardinA235301Legal {h w : ℕ} (a : hardinA235301Grid h w) : Prop :=\n  ∀ (r : Fin h) (c : Fin w),\n    Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) + ((a (r.succ, c.succ)).val : ℤ) -\n      (((a (r.castSucc, c.succ)).val : ℤ) + ((a (r.succ, c.castSucc)).val : ℤ))) = 3\n\nnoncomputable def hardinA235301Count (h w : ℕ) : ℕ :=\n  Nat.card {a : hardinA235301Grid h w // hardinA235301Legal a}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k n : ℕ), 1 ≤ k → 11 ≤ n →\n    (hardinA235301Count n k : ℤ) =\n      3 * (hardinA235301Count (n - 1) k : ℤ) + 17 * (hardinA235301Count (n - 2) k : ℤ) -\n      57 * (hardinA235301Count (n - 3) k : ℤ) - 86 * (hardinA235301Count (n - 4) k : ℤ) +\n      372 * (hardinA235301Count (n - 5) k : ℤ) + 76 * (hardinA235301Count (n - 6) k : ℤ) -\n      972 * (hardinA235301Count (n - 7) k : ℤ) + 360 * (hardinA235301Count (n - 8) k : ℤ) +\n      864 * (hardinA235301Count (n - 9) k : ℤ) - 576 * (hardinA235301Count (n - 10) k : ℤ) ∧\n    (hardinA235301Count k n : ℤ) =\n      3 * (hardinA235301Count k (n - 1) : ℤ) + 17 * (hardinA235301Count k (n - 2) : ℤ) -\n      57 * (hardinA235301Count k (n - 3) : ℤ) - 86 * (hardinA235301Count k (n - 4) : ℤ) +\n      372 * (hardinA235301Count k (n - 5) : ℤ) + 76 * (hardinA235301Count k (n - 6) : ℤ) -\n      972 * (hardinA235301Count k (n - 7) : ℤ) + 360 * (hardinA235301Count k (n - 8) : ℤ) +\n      864 * (hardinA235301Count k (n - 9) : ℤ) - 576 * (hardinA235301Count k (n - 10) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "b7bd31afca4265761fc72011a7d662b1df366056e41ec50d4d23119647f0ac25"
+  },
+  "target_id": "proposition"
+}

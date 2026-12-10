@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At h = w = 1 there are two rows and two columns. Fin 1 provides exactly one upper-left coordinate in each direction for the legality condition.",
+      "clause": "indexed-array-count",
+      "conclusion": "Nat.card of that subtype is the number T(h,w) of indexed legal arrays used in both recurrence equalities.",
+      "definitions": "Fin (h + 1) and Fin (w + 1) label the two coordinates. Each function into Fin (3 + 1) assigns one of the four allowed entries at each labeled cell.",
+      "dependencies": "The finite coordinate and entry types supply the finite grid model and the legality subtype defines which grids Nat.card counts.",
+      "hypotheses": "The definition puts a grid in the counted subtype exactly when hardinA235301Legal a holds, as required for every contiguous source block.",
+      "nonvacuity": "OEIS A235301 COMMENTS gives T(1,1) = 40. For instance, the single block with a = b = c = 0 and d = 3 satisfies the required absolute difference.",
+      "quantifiers": "Positive h and w parameterize the source count. In the recurrence the arguments are the positive fixed index, the admissible varying index, and its positive lags.",
+      "scope_and_credit": "This is Hardin’s literal OEIS A235301 array count. The frozen Lean definition records the indices as oriented row and column positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last choices r = h−1 and c = w−1 use successors with indices h and w, which are valid final row and column positions.",
+      "clause": "contiguous-block-condition",
+      "conclusion": "Int.natAbs applied to the first diagonal sum minus the second equals 3 at every block, which defines inclusion in the counted subtype.",
+      "definitions": "At r,c, castSucc and succ give adjacent coordinate pairs. The terms at (r,c) and (r+1,c+1) form the first diagonal, and the other two are the antidiagonal.",
+      "dependencies": "The integer coercions preserve signed differences, and Int.natAbs gives the magnitude used by the absolute-value expression.",
+      "hypotheses": "Each entry is obtained from its Fin value and cast to ℤ before taking the difference. The required absolute value of that integer is exactly three.",
+      "nonvacuity": "With positive h and w, both Fin h and Fin w have an element. Already at h = w = 1 this predicate imposes a condition on the only block.",
+      "quantifiers": "For each grid a, r ranges over Fin h and c ranges over Fin w, so the predicate checks every possible upper-left corner of a contiguous block.",
+      "scope_and_credit": "Hardin’s A235301 NAME supplies the constant-stress block rule. The frozen source spells out its two diagonals as a+d and b+c.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 11 the lagged varying indices are ten down to one. Natural subtraction thus agrees with the ordinary positive index subtraction for every lag used.",
+      "clause": "positive-indices-and-first-window",
+      "conclusion": "For every admissible k,n the antecedents give the conjunction of the two equalities in the tail of wishpool_target_prop.",
+      "definitions": "The integer bounds in the manuscript identify the same index set as naturals satisfying 1 ≤ k and 11 ≤ n in the frozen target.",
+      "dependencies": "OEIS A235301 and the A235292 coefficient quotation give offset one and ten lags. These determine the lower bound used in the frozen manuscript.",
+      "hypotheses": "The fixed-index bound comes from the table starting at one. Its ten-lag recurrence can first be evaluated when n−10 is at least one.",
+      "nonvacuity": "For every fixed positive k, n = 11 is admissible. In particular k = 1 and n = 11 test both directions at the first full window.",
+      "quantifiers": "The single outer universal quantifier ranges over every pair k,n. Both recurrence equalities use the same fixed k and left index n.",
+      "scope_and_credit": "The source FORMULA says all rows and columns, and separately describes the initial columns. The universal bounds encode the conjecture for all fixed indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last coefficient −576 multiplies the lag-ten count, which at n = 11 uses index one in the varying coordinate.",
+      "clause": "signed-coefficients",
+      "conclusion": "The two expanded Lean sums have signs and magnitudes 3, 17, −57, −86, 372, 76, −972, 360, 864, −576 in lag order.",
+      "definitions": "The coefficient at each j is the j-th entry of the ordered signed tuple. In Lean a written subtraction of a positive multiple gives the corresponding negative coefficient.",
+      "dependencies": "A235292 FORMULA records the full signed equation for column two. A235301 FORMULA identifies a shared recurrence with that column among its instances.",
+      "hypotheses": "All recurrence counts are coerced to ℤ before the sums and differences. The manuscript gives this integer domain explicitly in the assumptions.",
+      "nonvacuity": "All ten multipliers are specified and nonzero. At n = 11, each corresponding lagged count is defined at an available positive index.",
+      "quantifiers": "The lag index j runs from one through ten, with the same sequence of constants used for every admissible fixed and varying index.",
+      "scope_and_credit": "Hardin gives the numeric coefficients in A235292 and proposes the common law in A235301. The frozen target applies the stated tuple along both axes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 11, the varying first coordinate runs down to one in the tenth-lag term and k stays fixed throughout the identity.",
+      "clause": "first-coordinate-recurrence",
+      "conclusion": "The first conjunct states T(n,k) as the sum of c_j times T(n−j,k), with equality pointing from the current value to its signed lag sum.",
+      "definitions": "Writing f(n) = T(n,k), lag j gives hardinA235301Count (n − j) k. The left side and all summands are cast to integers.",
+      "dependencies": "The right side uses the full A235292 coefficient list and the hardinA235301Count definition for indexed legal rectangles.",
+      "hypotheses": "The common fixed-index and left-index bounds apply to the first conjunct and ensure all first-coordinate arguments appearing in it stay positive.",
+      "nonvacuity": "The source column k = 2 instance is in this domain, as is the first full window n = 11 for every positive column index.",
+      "quantifiers": "For every fixed k ≥ 1 and every n ≥ 11, the first-conjunct sequence varies its first argument and holds its second at k.",
+      "scope_and_credit": "This is the fixed-column direction of Hardin’s A235301 FORMULA conjecture. The separate A235292 statement supplies its k = 2 instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 11, the last lag evaluates T(k,1). The row index k remains positive and unchanged across the entire window.",
+      "clause": "second-coordinate-recurrence",
+      "conclusion": "The second conjunct states T(k,n) as the sum of c_j times T(k,n−j), using exactly the common coefficient list in the frozen display.",
+      "definitions": "Writing g(n) = T(k,n), lag j gives hardinA235301Count k (n − j). The integer casts retain the signs of the weighted terms.",
+      "dependencies": "The shared coefficients and the same literal grid count occur in both conjuncts. The outer conjunction requires the two assertions together.",
+      "hypotheses": "The assumptions on k and n also apply to the fixed-row identity. Each shifted second coordinate is at least one.",
+      "nonvacuity": "For any k ≥ 1 the choice n = 11 lies in range. This includes row one with its full ten-term history in the varying coordinate.",
+      "quantifiers": "For every fixed k ≥ 1 and every n ≥ 11, the second-conjunct sequence keeps its first argument fixed and varies its second argument.",
+      "scope_and_credit": "The fixed-row direction records Hardin’s reference to all rows as well as columns. A235290 records a separate recurrence along simultaneous diagonal shifts.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b1d602faf4e1bb3ed212394211f118c220d31e1dd787b6be29973e9efb9ff09",
+  "repository": "lean4human/L4H-20261210-132544-EFFD-hardin-a235301-common-recurrence",
+  "reviewer_operation": "site-review-tmKGd7L09NbEqk0b8KzPNE5HINZPhTxLzeddo4LzJa8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the labeled array count, all contiguous blocks, both positive-index bounds, the complete signed coefficient tuple and each axial equality. They account for the A235301 common recurrence with the A235292 coefficients. The frozen manuscript explicitly places the arithmetic in ℤ and records the first window. A235290 and the shorter A235291 recurrence have their own source coordinates and targets.",
+  "source_digest": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2",
+  "target_id": "proposition"
+}
