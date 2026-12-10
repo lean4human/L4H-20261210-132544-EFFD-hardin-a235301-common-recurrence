@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132544-EFFD-hardin-a235301-common-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $h,w$, let $T(h,w)$ count the indexed $(h+1)\\times(w+1)$ arrays with entries in $\\{0,1,2,3\\}$ for which every contiguous $2\\times2$ block $\\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}$ satisfies $|(a+d)-(b+c)|=3$.\n\nWith signed lag coefficients $(c_1,\\ldots,c_{10})=(3,17,-57,-86,372,76,-972,360,864,-576)$, Hardin conjectured that both identities below hold for every integer $k\\ge 1$ and $n\\ge 11$.\n\n$$\n\\begin{aligned}\nT(n,k)&=\\sum_{j=1}^{10} c_j\\,T(n-j,k),\\\\\nT(k,n)&=\\sum_{j=1}^{10} c_j\\,T(k,n-j).\n\\end{aligned}\n$$",
+          "title": "Hardin’s common tenth-order recurrence conjecture for OEIS A235301",
+          "value": "The same ten coefficients allow the first ten counts of any fixed row or column to determine all later counts in that slice."
+        },
+        "zh": {
+          "statement": "对正整数 $h,w$，令 $T(h,w)$ 为元素取自 $\\{0,1,2,3\\}$ 的 $(h+1)\\times(w+1)$ 带指标数组的个数，其中每个连续的 $2\\times2$ 子块 $\\begin{smallmatrix} a&b\\\\c&d \\end{smallmatrix}$ 都满足 $|(a+d)-(b+c)|=3$。\n\n取带符号的滞后系数 $(c_1,\\ldots,c_{10})=(3,17,-57,-86,372,76,-972,360,864,-576)$。Hardin 猜想下列两个等式对所有整数 $k\\ge 1$ 和 $n\\ge 11$ 都成立。\n\n$$\n\\begin{aligned}\nT(n,k)&=\\sum_{j=1}^{10} c_j\\,T(n-j,k),\\\\\nT(k,n)&=\\sum_{j=1}^{10} c_j\\,T(k,n-j).\n\\end{aligned}\n$$",
+          "title": "Hardin 关于 OEIS A235301 行列共用十阶递推的猜想",
+          "value": "同一组十个系数使任一固定行或列的前十项计数确定该行或列的所有后续计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A235301, NAME, OFFSET and FORMULA opening and final lines (revision 7, 18 June 2022). A235292, FORMULA (revision 10, 18 June 2022), gives the signed coefficients for column 2.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the empirical common recurrence in A235301 and its coefficients for column 2 in A235292. TrureTuring’s fixed theorem hardin_a235301 proves the two recurrence identities for every positive fixed index.",
+        "revision": "381947e8ab1e8848fac5a1a3a6012ef3cc1692b4",
+        "sha256": "2126c0fdb4c72e73a545e2d7900d2973e90ed9aa626dcdd06bd5b7adf66211f2"
+      },
+      "state": "preparing",
+      "target_digest": "b7bd31afca4265761fc72011a7d662b1df366056e41ec50d4d23119647f0ac25"
+    }
+  }
 }
